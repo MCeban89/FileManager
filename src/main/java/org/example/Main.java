@@ -25,7 +25,6 @@ public class Main {
         CommandParser commandParser = new CommandParser();
 
 
-
         while(true) {
             System.out.print("> ");
             String input = scanner.nextLine();
@@ -33,6 +32,7 @@ public class Main {
             ParsedCommand parsedCommand = commandParser.parse(input);
 
             Command cmd = commands.get(parsedCommand.getName());
+
             if(cmd == null) {
                 System.out.println("Unknown command");
                 continue;

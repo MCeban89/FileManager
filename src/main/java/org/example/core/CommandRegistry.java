@@ -16,6 +16,9 @@ public class CommandRegistry {
         commands.put("touch", new TouchCommand(fileUtils));
         commands.put("rm", new RmCommand(fileUtils));
         commands.put("mkdir", new MkdirCommand(fileUtils));
+        commands.put("mv", new MvCommand(fileUtils));
+        commands.put("exit", new ExitCommand());
+        commands.put("cp", new CpCommand(fileUtils));
 
         return commands;
     }

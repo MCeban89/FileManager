@@ -1,8 +1,8 @@
 package org.example.parser;
 
 public class ParsedCommand {
-    private String name;
-    private String[] args;
+    private final String name;
+    private final String[] args;
 
     public ParsedCommand(String name, String[] args) {
         this.name = name;
