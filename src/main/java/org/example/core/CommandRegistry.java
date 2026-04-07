@@ -1,0 +1,22 @@
+package org.example.core;
+
+import org.example.command.Command;
+import org.example.command.imp.*;
+
+import java.util.HashMap;
+import java.util.Map;
+
+public class CommandRegistry {
+
+    public static Map<String, Command> getCommands(FileUtils fileUtils) {
+        Map<String, Command> commands = new HashMap<>();
+        commands.put("ls",new LsCommand(fileUtils));
+        commands.put("cd", new CdCommand(fileUtils));
+        commands.put("pwd", new PwdCommand(fileUtils));
+        commands.put("touch", new TouchCommand(fileUtils));
+        commands.put("rm", new RmCommand(fileUtils));
+        commands.put("mkdir", new MkdirCommand(fileUtils));
+
+        return commands;
+    }
+}

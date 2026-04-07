@@ -10,25 +10,46 @@ import java.nio.file.Paths;
 import java.util.stream.Stream;
 
 public class LsCommand implements Command {
-    private FileUtils fileUtils;
+    private final FileUtils fileUtils;
 
     public LsCommand(FileUtils fileUtils) {
         this.fileUtils = fileUtils;
     }
 
+    @Override
     public void execute(String[] args) {
 
         Path folder;
         if (args.length==0 )
              folder = fileUtils.getCurrentDir();
-        else
-             folder = Paths.get(args[0]);
+        else {
+            Path tempPath = Paths.get(args[0]);
+            folder = tempPath.isAbsolute()
+                    ? tempPath
+                    : fileUtils.getCurrentDir().resolve(tempPath);
+        }
 
+        if(Files.notExists(folder)){
+            System.out.println("ls: no such directory" + folder);
+            return;
+        }
+
+        if(!Files.isDirectory(folder)){
+            System.out.println("ls: not a directory" + folder);
+            return;
+        }
 
         try (Stream<Path> paths = Files.list(folder)) {
-            paths.forEach(System.out::println);
+            paths.forEach(path -> {
+                String name = path.getFileName().toString();
+                if(Files.isDirectory(path)) {
+                    System.out.println(name + "/");
+                }else {
+                    System.out.println(name);
+                }
+            });
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            System.out.println("ls: cannot list " + folder);
         }
     }
 
