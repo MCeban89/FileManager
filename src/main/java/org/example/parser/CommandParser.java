@@ -1,12 +1,5 @@
 package org.example.parser;
 
-import org.example.command.Command;
-import org.example.command.imp.CdCommand;
-import org.example.command.imp.LsCommand;
-import org.example.core.FileUtils;
-
-import java.util.Arrays;
-
 public class CommandParser {
 
     public ParsedCommand parse(String input) {

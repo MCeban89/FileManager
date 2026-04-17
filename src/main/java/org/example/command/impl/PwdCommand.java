@@ -1,4 +1,4 @@
-package org.example.command.imp;
+package org.example.command.impl;
 
 import org.example.command.Command;
 import org.example.core.FileUtils;

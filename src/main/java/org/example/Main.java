@@ -24,7 +24,6 @@ public class Main {
         Map<String, Command> commands = CommandRegistry.getCommands(fileUtils);
         CommandParser commandParser = new CommandParser();
 
-
         while(true) {
             System.out.print("> ");
             String input = scanner.nextLine();
